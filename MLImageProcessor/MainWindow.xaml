@@ -1,0 +1,191 @@
+﻿<Window x:Class="MLImageProcessor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MLImageProcessor"
+        mc:Ignorable="d"
+        Title="ML Image Processor - Görüntü İşleme ve Makine Öğrenmesi" 
+        Height="800" Width="1400"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="3"
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#1976D2" Padding="15">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="🧠 ML Image Processor" 
+                           FontSize="24" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text=" | Görüntü İşleme + Makine Öğrenmesi + Matematik" 
+                           FontSize="14" 
+                           Foreground="White"
+                           VerticalAlignment="Center"
+                           Margin="10,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Panel - Image Input & Processing -->
+            <GroupBox Grid.Column="0" Header="Görüntü Yükleme ve İşleme" Margin="5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="5">
+                        <Button x:Name="LoadImageButton" Content="📁 Görüntü Yükle" Click="LoadImageButton_Click"/>
+                        <Button x:Name="SaveImageButton" Content="💾 Kaydet" Click="SaveImageButton_Click" IsEnabled="False"/>
+                    </StackPanel>
+
+                    <Border Grid.Row="1" 
+                            BorderBrush="Gray" 
+                            BorderThickness="1" 
+                            Background="#F5F5F5"
+                            Margin="5">
+                        <Image x:Name="SourceImage" 
+                               Stretch="Uniform"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock Grid.Row="2" 
+                               x:Name="ImageInfoText" 
+                               Text="Görüntü yüklenmedi"
+                               Margin="5"
+                               FontSize="11"
+                               Foreground="Gray"/>
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="5">
+                        <Button x:Name="EdgeDetectionButton" Content="🔍 Kenar Tespiti" Click="EdgeDetectionButton_Click" IsEnabled="False"/>
+                        <Button x:Name="BlurButton" Content="🌫️ Blur" Click="BlurButton_Click" IsEnabled="False"/>
+                        <Button x:Name="GrayscaleButton" Content="⚫ Gri Tonlama" Click="GrayscaleButton_Click" IsEnabled="False"/>
+                        <Button x:Name="HistogramButton" Content="📊 Histogram" Click="HistogramButton_Click" IsEnabled="False"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <!-- Middle Panel - Controls -->
+            <StackPanel Grid.Column="1" 
+                        VerticalAlignment="Center" 
+                        Margin="10,0"
+                        Width="150">
+                <Button Content="➡️ İşle" 
+                        x:Name="ProcessButton"
+                        Click="ProcessButton_Click" 
+                        IsEnabled="False"
+                        Height="50"
+                        Margin="5"/>
+                <Button Content="🔄 Sıfırla" 
+                        Click="ResetButton_Click"
+                        Margin="5"/>
+                <Button Content="📈 İstatistikler" 
+                        x:Name="StatisticsButton"
+                        Click="StatisticsButton_Click"
+                        IsEnabled="False"
+                        Margin="5"/>
+            </StackPanel>
+
+            <!-- Right Panel - Results & ML -->
+            <GroupBox Grid.Column="2" Header="İşlenmiş Görüntü ve ML Analizi" Margin="5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" 
+                            BorderBrush="Gray" 
+                            BorderThickness="1" 
+                            Background="#F5F5F5"
+                            Margin="5">
+                        <Image x:Name="ProcessedImage" 
+                               Stretch="Uniform"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                    </Border>
+
+                    <ScrollViewer Grid.Row="1" 
+                                  MaxHeight="150" 
+                                  Margin="5"
+                                  VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="ResultsText" 
+                                   Text="Sonuçlar burada görünecek..."
+                                   TextWrapping="Wrap"
+                                   FontSize="11"
+                                   Foreground="DarkBlue"/>
+                    </ScrollViewer>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="5">
+                        <Button Content="🤖 ML Analiz" 
+                                x:Name="MLAnalysisButton"
+                                Click="MLAnalysisButton_Click" 
+                                IsEnabled="False"
+                                Background="#4CAF50"/>
+                        <Button Content="📐 Matematiksel İşlemler" 
+                                x:Name="MathOperationsButton"
+                                Click="MathOperationsButton_Click"
+                                IsEnabled="False"
+                                Background="#FF9800"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#E0E0E0" Padding="10">
+            <TextBlock Text="ML Image Processor - Görüntü İşleme, Makine Öğrenmesi ve Matematiksel Analiz" 
+                       FontSize="11"
+                       Foreground="Gray"
+                       HorizontalAlignment="Center"/>
+        </Border>
+    </Grid>
+</Window>
